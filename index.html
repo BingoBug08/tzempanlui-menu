@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Menú Digital — TzempAnLui Kafen</title>
+  <meta name="theme-color" content="#0D0B12" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F7F3EB;
+      color: #1C1624;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: 3rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: radial-gradient(ellipse at top, #2B1347 0%, #0D0B12 75%);
+      color: #FAF6F0;
+      padding: 1.5rem 1.25rem 1.35rem;
+      text-align: center;
+    }
+    .hero img {
+      max-width: 280px;
+      width: 82%;
+      height: auto;
+      mix-blend-mode: screen;
+      display: block;
+      margin: 0 auto 0.65rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(91, 33, 130, 0.38);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #FDE68A;
+    }
+    .papel {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #F59E0B 0 18px,
+        #5B2182 18px 36px,
+        #EC4899 36px 54px,
+        #10B981 54px 72px
+      );
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 235, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 0.8rem 1rem 0.65rem;
+      border-bottom: 1px solid #DFD5C5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .search {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid #DFD5C5;
+      background: #FFFDF9;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      outline: none;
+    }
+    .search:focus { border-color: #5B2182; }
+    .chips {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      background: #EFE9DC;
+      color: #334155;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .chip.active { background: #5B2182; color: #FAF6F0; }
+    main { max-width: 720px; margin: 0 auto; padding: 1rem; }
+    .cat-section { margin-bottom: 1.8rem; }
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid #F59E0B;
+    }
+    .cat-head h2 { margin: 0; font-size: 1.35rem; font-weight: 900; color: #5B2182; }
+    .grid { display: flex; flex-direction: column; gap: 0.7rem; }
+    .card {
+      background: #FFFDF9;
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+      border: 1px solid #E6DEC8;
+      box-shadow: 0 3px 10px rgba(28, 22, 36, 0.05);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .prod-name { font-weight: 900; font-size: 1.06rem; color: #1C1624; }
+    .prod-price { font-weight: 900; font-size: 1.06rem; color: #D96B06; white-space: nowrap; }
+    .prod-price.ask { color: #64748b; font-size: 0.88rem; }
+    .prod-desc { margin: 0.3rem 0 0; font-size: 0.9rem; color: #5A5068; line-height: 1.4; }
+    .mods { margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .mod-line { font-size: 0.8rem; color: #5B2182; font-weight: 700; }
+    .empty { text-align: center; padding: 3rem 1rem; color: #64748b; font-weight: 700; }
+    footer { text-align: center; margin-top: 2rem; color: #64748b; font-size: 0.85rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="./logo-tzempanlui.jpg" alt="TzempAnLui Kafen" />
+    <div class="badge">🌼 MENÚ DIGITAL 🌼</div>
+  </header>
+  <div class="papel"></div>
+
+  <div class="sticky-bar">
+    <div class="wrap">
+      <input id="search" class="search" type="search" placeholder="🔍 Buscar bebida, crepa, alitas..." />
+      <div id="chips" class="chips"></div>
+    </div>
+  </div>
+
+  <main id="menu"></main>
+  <footer>🌼 TzempAnLui Kafen · ¡Gracias por su visita!</footer>
+
+  <script>
+    const MENU = [{"id":1,"name":"Bebidas Frapeadas","icon":"🧋","products":[{"id":1,"name":"Lady Di","description":"Vainilla","price":65,"modifiers":[]},{"id":2,"name":"Israel Iz","description":"Bombón con chocolate o chocolate blanco","price":70,"modifiers":[{"name":"Tipo de Chocolate","options":["Chocolate","Chocolate blanco"]}]},{"id":3,"name":"Avicii","description":"Moka","price":70,"modifiers":[]},{"id":4,"name":"Koko","description":"Plátano con chocolate","price":65,"modifiers":[]},{"id":5,"name":"Frank Sinatra","description":"Mazapán","price":75,"modifiers":[]},{"id":6,"name":"Steve Wonder","description":"Nutella","price":75,"modifiers":[]},{"id":7,"name":"Paul Walker","description":"Hershey's","price":70,"modifiers":[]},{"id":8,"name":"Rui Torres","description":"Taro","price":70,"modifiers":[]},{"id":9,"name":"Vicente Fernández","description":"Pan de muerto","price":75,"modifiers":[]},{"id":10,"name":"Jason Deivid","description":"Matcha","price":75,"modifiers":[]},{"id":11,"name":"The Notorius B.I.G.","description":"Galleta Oreo","price":75,"modifiers":[]},{"id":12,"name":"2Pac","description":"Frapuchino","price":65,"modifiers":[]},{"id":13,"name":"Selena Quintanilla","description":"Fresa natural","price":70,"modifiers":[]},{"id":14,"name":"Cepillín","description":"Caramelo Macchiato","price":75,"modifiers":[]},{"id":15,"name":"Bruce Lee","description":"Horchata","price":70,"modifiers":[]},{"id":16,"name":"Capulina","description":"Cajeta","price":70,"modifiers":[]},{"id":17,"name":"Frapeado de Temporada","description":"Sabor especial de temporada","price":70,"modifiers":[]}]},{"id":2,"name":"Bebidas Calientes","icon":"☕","products":[{"id":18,"name":"Pedro Infante","description":"Café de olla especial de la casa","price":35,"modifiers":[]},{"id":19,"name":"John Lennon","description":"Capuchino clásico","price":45,"modifiers":[]},{"id":20,"name":"Carmelita Salinas","description":"Capuchino de Moka","price":40,"modifiers":[]},{"id":21,"name":"Michael Jackson","description":"Chocolate con bombones","price":45,"modifiers":[]},{"id":22,"name":"Marilyn Monroe","description":"Capuchino de Vainilla","price":40,"modifiers":[]},{"id":23,"name":"Celia Cruz","description":"Esferas de chocolate rellenas de sabores sorpresa","price":45,"modifiers":[]},{"id":24,"name":"Revolucionarios","description":"Tizanas de sabores frutales y frescos","price":50,"modifiers":[]}]},{"id":3,"name":"Bebidas Frías","icon":"🧊","products":[{"id":25,"name":"Soda Italiana","description":"Refrescante soda artesanal de jarabes selectos, agua mineral y fruta deshidratada","price":60,"modifiers":[{"name":"Jarabe Soda Italiana","options":["Fresa","Mora Azul","Kiwi","Mango","Frutos Rojos","Menta","Manzana Verde","Sandía","Violetas","Rosas"]}]},{"id":26,"name":"Tizana Fría","description":"Bebida refrescante con mezcla de sabores frutales y esencias herbales","price":55,"modifiers":[]},{"id":27,"name":"Latte Helado","description":"Bebida cremosa y aromática para disfrutar","price":55,"modifiers":[{"name":"Sabor Latte Helado","options":["Capuchino","Moka","Caramelo","Matcha","Vainilla"]}]}]},{"id":4,"name":"Refrescos","icon":"🥤","products":[{"id":28,"name":"Coca Cola 600 ml","description":"","price":0,"modifiers":[]},{"id":29,"name":"Coca Cola 400 ml","description":"","price":0,"modifiers":[]},{"id":30,"name":"Coca Cola de lata","description":"","price":0,"modifiers":[]},{"id":31,"name":"Coca Cola 355 ml","description":"","price":0,"modifiers":[]},{"id":32,"name":"Coca Cola Zero (355 ml)","description":"","price":0,"modifiers":[]},{"id":33,"name":"Coca de vidrio","description":"","price":0,"modifiers":[]},{"id":34,"name":"Fuze Tea","description":"","price":0,"modifiers":[]},{"id":35,"name":"Jugo del Valle","description":"","price":0,"modifiers":[]},{"id":36,"name":"Arizona","description":"","price":0,"modifiers":[]},{"id":37,"name":"Topochico","description":"","price":0,"modifiers":[]},{"id":38,"name":"Agua natural","description":"","price":0,"modifiers":[]}]},{"id":5,"name":"Snacks y Botanas","icon":"🍟","products":[{"id":39,"name":"Napoleón Bonaparte","description":"Papas a la francesa","price":50,"modifiers":[]},{"id":40,"name":"El pequeño Haiawatha","description":"Papas gajo","price":55,"modifiers":[]},{"id":41,"name":"Maradona","description":"Palomitas de pollo","price":60,"modifiers":[]},{"id":42,"name":"Kurt Cobain","description":"Nachos","price":48,"modifiers":[]},{"id":43,"name":"José Alfredo Jiménez","description":"Vaso de 3 tacos dorados","price":40,"modifiers":[]},{"id":44,"name":"Robin Williams (6 pz)","description":"Orden de 6 alitas","price":100,"modifiers":[{"name":"Sabor de Alitas","options":["Mango Habanero","BBQ","Red Hot","Búfalo"]}]},{"id":45,"name":"Robin Williams (8 pz)","description":"Orden de 8 alitas","price":110,"modifiers":[{"name":"Sabor de Alitas","options":["Mango Habanero","BBQ","Red Hot","Búfalo"]}]}]},{"id":6,"name":"Paquetes","icon":"🎁","products":[{"id":46,"name":"Paquete Individual","description":"4 pz de alitas sabor a escoger + 1 orden de Napoleón o Pequeño","price":100,"modifiers":[{"name":"Sabor de Alitas","options":["Mango Habanero","BBQ","Red Hot","Búfalo"]},{"name":"Acompañamiento de Papas","options":["Napoleón (Francesa)","El pequeño Haiawatha (Gajo)"]}]},{"id":47,"name":"Paquete Pareja","description":"6 pz de alitas sabor a escoger + 1 orden de Napoleón o Pequeño + 1 bebida frapeada","price":210,"modifiers":[{"name":"Sabor de Alitas","options":["Mango Habanero","BBQ","Red Hot","Búfalo"]},{"name":"Acompañamiento de Papas","options":["Napoleón (Francesa)","El pequeño Haiawatha (Gajo)"]},{"name":"Bebida Frapeada (Paquete)","options":["Lady Di (Vainilla)","Israel Iz (Bombón)","Avicii (Moka)","Koko (Plátano/Choc)","Frank Sinatra (Mazapán)","Steve Wonder (Nutella)","Paul Walker (Hershey's)","Rui Torres (Taro)","Vicente Fernández (Pan de muerto)","Jason Deivid (Matcha)","The Notorius B.I.G. (Oreo)","2Pac (Frapuchino)","Selena Quintanilla (Fresa)","Cepillín (Caramelo Macchiato)","Bruce Lee (Horchata)","Capulina (Cajeta)"]}]},{"id":48,"name":"Paquete Familiar","description":"8 pz de alitas + 1 Napoleón + 1 Pequeño + 2 Maradona + 2 Catrinas o Catrines de 1 ing. + 1 Refresco 1.75L","price":395,"modifiers":[{"name":"Sabor de Alitas","options":["Mango Habanero","BBQ","Red Hot","Búfalo"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]}]},{"id":7,"name":"Crepas Especiales","icon":"🥞","products":[{"id":49,"name":"Juan Gabriel (Dulce)","description":"Queso Philadelphia, mermelada a tu gusto, fresa natural, plátano, lechera y chispas de colores","price":72,"modifiers":[{"name":"Mermelada a tu gusto","options":["Mermelada de fresa","Mermelada de zarzamora"]}]},{"id":50,"name":"Johnny Laboriel (Dulce)","description":"Queso Philadelphia, Nutella, fresa natural, plátano, chocolate, coco y galleta Oreo","price":79,"modifiers":[]},{"id":51,"name":"El Chavo del 8 (Dulce)","description":"Nutella, plátano, manzana, cajeta y lunetas","price":62,"modifiers":[]},{"id":52,"name":"Cantinflas (Dulce)","description":"Fresa natural, durazno, manzana, lechera, chocolate y almendra","price":82,"modifiers":[]},{"id":53,"name":"Elvis Presley (Salada)","description":"Queso Oaxaca, salsa de tomate, jamón de pavo, piña y ensalada","price":86,"modifiers":[]},{"id":54,"name":"Jenny Rivera (Salada)","description":"Queso Oaxaca, salsa de tomate, pepperoni y ensalada","price":84,"modifiers":[]},{"id":55,"name":"Clavillazo (Salada)","description":"Queso Oaxaca, queso Philadelphia, queso americano y ensalada","price":76,"modifiers":[]},{"id":56,"name":"Valentín Elizalde (Salada)","description":"Queso Oaxaca, salsa de tomate, pollo de la casa y ensalada","price":90,"modifiers":[]}]},{"id":8,"name":"Crepa a tu Estilo","icon":"💀","products":[{"id":57,"name":"Catrina 1 Ingrediente","description":"Crepa dulce a tu estilo con 1 ingrediente","price":55,"modifiers":[{"name":"Ingrediente Catrina (1)","options":["Lechera","Cajeta","Chocolate","Nutella","Mermelada de fresa","Mermelada de zarzamora","Manzana","Fresa natural","Plátano","Durazno"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]},{"id":58,"name":"Catrina 2 Ingredientes","description":"Crepa dulce a tu estilo con 2 ingredientes","price":70,"modifiers":[{"name":"Ingredientes Catrina (2)","options":["Lechera","Cajeta","Chocolate","Nutella","Mermelada de fresa","Mermelada de zarzamora","Manzana","Fresa natural","Plátano","Durazno"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]},{"id":59,"name":"Catrina 3 Ingredientes","description":"Crepa dulce a tu estilo con 3 ingredientes","price":85,"modifiers":[{"name":"Ingredientes Catrina (3)","options":["Lechera","Cajeta","Chocolate","Nutella","Mermelada de fresa","Mermelada de zarzamora","Manzana","Fresa natural","Plátano","Durazno"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]},{"id":60,"name":"Catrín 1 Ingrediente","description":"Crepa salada a tu estilo con 1 ingrediente","price":65,"modifiers":[{"name":"Ingrediente Catrín (1)","options":["Queso Oaxaca","Queso Philadelphia","Jamón de pavo","Pollo de la casa"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]},{"id":61,"name":"Catrín 2 Ingredientes","description":"Crepa salada a tu estilo con 2 ingredientes","price":80,"modifiers":[{"name":"Ingredientes Catrín (2)","options":["Queso Oaxaca","Queso Philadelphia","Jamón de pavo","Pollo de la casa"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]},{"id":62,"name":"Catrín 3 Ingredientes","description":"Crepa salada a tu estilo con 3 ingredientes","price":95,"modifiers":[{"name":"Ingredientes Catrín (3)","options":["Queso Oaxaca","Queso Philadelphia","Jamón de pavo","Pollo de la casa"]},{"name":"Ingrediente Extra (Pendiente precio)","options":["Extra: Lechera","Extra: Cajeta","Extra: Chocolate","Extra: Nutella","Extra: Mermelada fresa","Extra: Mermelada zarzamora","Extra: Manzana","Extra: Fresa natural","Extra: Plátano","Extra: Durazno","Extra: Queso Oaxaca","Extra: Queso Philadelphia","Extra: Jamón de pavo","Extra: Pollo de la casa"]}]}]},{"id":9,"name":"Waffles, Hotcakes y Kpops","icon":"🧇","products":[{"id":63,"name":"Waffles (2 pz)","description":"2 frutas y 2 mieles o mermeladas a elección","price":80,"modifiers":[{"name":"Frutas a elección (2)","options":["Fresa natural","Plátano","Manzana","Durazno"]},{"name":"Mieles y mermeladas (2)","options":["Cajeta","Lechera","Chocolate","Mermelada de fresa","Mermelada de zarzamora"]}]},{"id":64,"name":"Hotcakes (3 pz)","description":"2 frutas y 2 mieles o mermeladas a elección","price":80,"modifiers":[{"name":"Frutas a elección (2)","options":["Fresa natural","Plátano","Manzana","Durazno"]},{"name":"Mieles y mermeladas (2)","options":["Cajeta","Lechera","Chocolate","Mermelada de fresa","Mermelada de zarzamora"]}]},{"id":65,"name":"Kpops (7 pz)","description":"2 frutas y 2 mieles o mermeladas a elección","price":80,"modifiers":[{"name":"Frutas a elección (2)","options":["Fresa natural","Plátano","Manzana","Durazno"]},{"name":"Mieles y mermeladas (2)","options":["Cajeta","Lechera","Chocolate","Mermelada de fresa","Mermelada de zarzamora"]}]}]}];
+    let activeCat = 'ALL';
+    let query = '';
+
+    const chipsEl = document.getElementById('chips');
+    const menuEl = document.getElementById('menu');
+    const searchEl = document.getElementById('search');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderChips() {
+      const btns = [{ id: 'ALL', label: 'Todo el Menú' }].concat(
+        MENU.map(c => ({ id: String(c.id), label: (c.icon ? c.icon + ' ' : '') + c.name }))
+      );
+      chipsEl.innerHTML = btns.map(b =>
+        '<button class="chip ' + (activeCat === b.id ? 'active' : '') + '" data-id="' + b.id + '">' + esc(b.label) + '</button>'
+      ).join('');
+      chipsEl.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.id;
+          renderChips();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = query.trim().toLowerCase();
+      const filtered = MENU
+        .filter(c => activeCat === 'ALL' || String(c.id) === activeCat)
+        .map(c => ({
+          ...c,
+          products: c.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q))
+        }))
+        .filter(c => c.products.length > 0);
+
+      if (!filtered.length) {
+        menuEl.innerHTML = '<div class="empty">No encontramos platillos con esa búsqueda.</div>';
+        return;
+      }
+
+      menuEl.innerHTML = filtered.map(cat => {
+        const cards = cat.products.map(p => {
+          const priceHtml = p.price > 0
+            ? '<div class="prod-price">$' + Math.round(p.price) + '</div>'
+            : '<div class="prod-price ask">Pregunta precio</div>';
+          const descHtml = p.description ? '<p class="prod-desc">' + esc(p.description) + '</p>' : '';
+          const modsHtml = (p.modifiers && p.modifiers.length)
+            ? '<div class="mods">' + p.modifiers.map(m =>
+                '<div class="mod-line">' + esc(m.name) + ': ' + esc((m.options || []).join(' · ')) + '</div>'
+              ).join('') + '</div>'
+            : '';
+          return '<article class="card"><div class="card-top"><div class="prod-name">' + esc(p.name) + '</div>' + priceHtml + '</div>' + descHtml + modsHtml + '</article>';
+        }).join('');
+
+        return '<section class="cat-section"><div class="cat-head"><span style="font-size:1.4rem">' + esc(cat.icon) + '</span><h2>' + esc(cat.name) + '</h2></div><div class="grid">' + cards + '</div></section>';
+      }).join('');
+    }
+
+    searchEl.addEventListener('input', (e) => {
+      query = e.target.value;
+      renderMenu();
+    });
+
+    renderChips();
+    renderMenu();
+  </script>
+</body>
+</html>
